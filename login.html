@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  ARQUIVO: login.html  ->  LOGIN E CADASTRO (duas ABAS)
+  =====================================================================
+  É uma SIMULAÇÃO: os usuários ficam salvos no navegador (localStorage).
+  Num site real isso seria feito em um servidor com banco de dados.
+-->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - GGPRICE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- BARRA SIMPLES: logo, voltar, fonte e tema -->
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="logo" href="index.html">GG<span>PRICE</span></a>
+      <div class="ferramentas">
+        <a class="btn btn-sec" href="index.html">← Voltar ao site</a>
+        <button id="fonte-menos" class="btn-ferramenta" aria-label="Diminuir tamanho da fonte">A−</button>
+        <button id="fonte-mais" class="btn-ferramenta" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button id="btn-tema" class="btn-ferramenta" aria-label="Alternar modo claro e escuro">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="secao">
+    <div class="container estreito">
+      <div class="card">
+
+        <!-- ABAS: Entrar / Cadastrar -->
+        <div class="abas" role="tablist" aria-label="Acesso">
+          <button class="aba ativa" role="tab" aria-selected="true" data-painel="painel-entrar">Entrar</button>
+          <button class="aba" role="tab" aria-selected="false" data-painel="painel-cadastro">Cadastrar</button>
+        </div>
+
+        <!-- PAINEL ENTRAR -->
+        <div id="painel-entrar">
+          <h1>Entrar</h1>
+          <form id="form-entrar" class="formulario" novalidate>
+            <label for="l-email">E-mail</label>
+            <input type="email" id="l-email" autocomplete="username">
+            <label for="l-senha">Senha</label>
+            <input type="password" id="l-senha" autocomplete="current-password">
+            <span class="erro" id="erro-entrar" role="alert"></span>
+            <button type="submit" class="btn">Entrar</button>
+          </form>
+        </div>
+
+        <!-- PAINEL CADASTRO -->
+        <div id="painel-cadastro" hidden>
+          <h1>Criar conta</h1>
+          <form id="form-cadastro" class="formulario" novalidate>
+            <label for="c-nome">Nome</label>
+            <input type="text" id="c-nome" autocomplete="name">
+            <label for="c-email">E-mail</label>
+            <input type="email" id="c-email" autocomplete="email">
+            <label for="c-senha">Senha (mín. 6 caracteres)</label>
+            <input type="password" id="c-senha" autocomplete="new-password">
+            <span class="erro" id="erro-cadastro" role="alert"></span>
+            <button type="submit" class="btn">Cadastrar</button>
+          </form>
+        </div>
+
+        <p id="msg-conta" class="ok" role="status" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-direitos">© 2026 GGPRICE. Dados fictícios para demonstração.</p>
+  </footer>
+</body>
+
+</html>
