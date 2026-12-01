@@ -1,0 +1,774 @@
+/*
+  =====================================================================
+  ARQUIVO: style.css  ->  APARÊNCIA do site (cores, tamanhos, posições)
+  =====================================================================
+  Como ler: "seletor { propriedade: valor; }"
+  Ex.: .btn { color: red; }  -> todo elemento com class="btn" fica com texto vermelho.
+
+  ÍNDICE (procure pelos nomes em MAIÚSCULAS):
+   1. CORES (VARIÁVEIS)        - MUDE AS CORES AQUI
+   2. BASE / RESET
+   3. LINK PULAR
+   4. BARRA DE NAVEGAÇÃO
+   5. PAINEL DE ACESSIBILIDADE
+   6. BOTÕES
+   7. HERO
+   8. SEÇÕES E GRADE
+   9. CARROSSEL
+  10. ABAS E PESQUISA
+  11. CARTÕES
+  12. CARTÕES EXPLICATIVOS
+  13. PALETA E CONTRASTE
+  14. FORMULÁRIOS
+  15. RODAPÉ
+  16. MODOS ESPECIAIS (alto contraste, fonte legível)
+  17. RESPONSIVO (celular)
+*/
+
+
+/* =====================================================================
+   1. CORES (VARIÁVEIS)
+   Aqui ficam TODAS as cores. Se trocar um valor aqui, muda o site inteiro.
+   Todas as combinações texto/fundo foram testadas e passam WCAG AA (mín. 4,5:1).
+   ===================================================================== */
+
+/* TEMA CLARO (padrão) */
+:root {
+  --fundo: #FFFFFF;
+  /* fundo da página              */
+  --fundo-alt: #F3F6FA;
+  /* fundo de seções alternadas   */
+  --cartao: #F3F6FA;
+  /* fundo dos cartões            */
+  --texto: #1B2430;
+  /* texto principal   (15,65:1)  */
+  --texto-suave: #4A5666;
+  /* texto secundário  (7,46:1)   */
+  --primaria: #0B5CAD;
+  /* azul: botões e links (6,67:1)*/
+  --sobre-primaria: #FFFFFF;
+  /* texto sobre o azul           */
+  --apoio: #1E7A4C;
+  /* verde: mensagens de sucesso  */
+  --destaque: #F2B134;
+  /* amarelo: detalhes            */
+  --erro: #B3261E;
+  /* vermelho: mensagens de erro  */
+  --borda: #9AA7B5;
+  /* bordas                       */
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --tamanho-base: 100%;
+  /* tamanho da fonte (JS muda)   */
+}
+
+/* TEMA ESCURO: ativado quando o <html> recebe data-tema="escuro" (via JS) */
+:root[data-tema="escuro"] {
+  --fundo: #0F1720;
+  --fundo-alt: #141E29;
+  --cartao: #1A2531;
+  --texto: #E8EEF5;
+  /* 15,45:1 */
+  --texto-suave: #A9B7C6;
+  /* 7,6:1   */
+  --primaria: #7DBBF5;
+  /* 8,85:1  */
+  --sobre-primaria: #0F1720;
+  --apoio: #5FD08F;
+  --erro: #FF8A80;
+  --borda: #5B6B7C;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================================================
+   2. BASE / RESET
+   ===================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+/* o tamanho está em % para respeitar a fonte configurada no navegador */
+html {
+  font-size: var(--tamanho-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--fundo);
+  color: var(--texto);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* .container centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.container.estreito {
+  max-width: 640px;
+}
+
+a {
+  color: var(--primaria);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+/* FOCO VISÍVEL (WCAG): contorno ao navegar com TAB */
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* o atributo hidden esconde elementos */
+[hidden] {
+  display: none !important;
+}
+
+/* respeita quem desativa animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =====================================================================
+   3. LINK PULAR (fica escondido até receber foco com TAB)
+   ===================================================================== */
+.pular-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  padding: 0.5rem 1rem;
+  z-index: 200;
+}
+
+.pular-link:focus {
+  left: 0;
+}
+
+
+/* =====================================================================
+   4. BARRA DE NAVEGAÇÃO
+   ===================================================================== */
+.barra-topo {
+  position: sticky;
+  /* fica grudada no topo ao rolar */
+  top: 0;
+  z-index: 100;
+  background: var(--fundo);
+  border-bottom: 2px solid var(--primaria);
+  box-shadow: var(--sombra);
+}
+
+.barra-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.logo span {
+  color: var(--primaria);
+}
+
+#menu ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+#menu a {
+  text-decoration: none;
+  color: var(--texto);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+#menu a:hover {
+  background: var(--cartao);
+  color: var(--primaria);
+}
+
+.barra-botoes {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* botão redondo com ícone (tema, acessibilidade, menu) */
+.btn-icone {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid var(--primaria);
+  background: var(--fundo);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.btn-icone:hover {
+  background: var(--cartao);
+}
+
+/* botão do menu só aparece no celular (ver seção 17) */
+.menu-mobile {
+  display: none;
+}
+
+
+/* =====================================================================
+   5. PAINEL DE ACESSIBILIDADE
+   ===================================================================== */
+.painel-acess {
+  position: fixed;
+  top: 5rem;
+  right: 1rem;
+  width: 300px;
+  max-width: calc(100% - 2rem);
+  background: var(--fundo);
+  border: 2px solid var(--primaria);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  z-index: 150;
+}
+
+.painel-acess h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.painel-acess p {
+  margin: 0.8rem 0 0.3rem;
+  font-weight: 600;
+}
+
+.grupo-botoes {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* botão ligado (aria-pressed="true") fica com outra aparência */
+.btn[aria-pressed="true"] {
+  background: var(--destaque);
+  color: #1B2430;
+  border-color: var(--destaque);
+}
+
+
+/* =====================================================================
+   6. BOTÕES
+   ===================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid var(--primaria);
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* versão com fundo transparente e borda */
+.btn-secundario {
+  background: transparent;
+  color: var(--primaria);
+}
+
+
+/* =====================================================================
+   7. HERO (banner de boas-vindas)
+   ===================================================================== */
+.hero {
+  padding: 4rem 0;
+  background: var(--fundo-alt);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin: 0 0 1rem;
+}
+
+.hero-texto {
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+}
+
+
+/* =====================================================================
+   8. SEÇÕES E GRADE
+   ===================================================================== */
+.secao {
+  padding: 3rem 0;
+}
+
+.secao-alt {
+  background: var(--fundo-alt);
+}
+
+.secao h2 {
+  font-size: 1.8rem;
+  margin-top: 0;
+  border-left: 6px solid var(--destaque);
+  padding-left: 0.6rem;
+}
+
+/* GRADE: colunas automáticas, mínimo 240px cada */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+
+/* =====================================================================
+   9. CARROSSEL
+   ===================================================================== */
+.carrossel {
+  position: relative;
+  max-width: 800px;
+  margin: 1rem auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--borda);
+  background: var(--cartao);
+}
+
+.slide {
+  display: none;
+  /* todos escondidos...      */
+  margin: 0;
+}
+
+.slide.ativo {
+  display: block;
+  /* ...menos o slide ativo   */
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.slide figcaption {
+  padding: 0.8rem 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrossel-btn {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--sobre-primaria);
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.carrossel-btn.anterior {
+  left: 0.5rem;
+}
+
+.carrossel-btn.proximo {
+  right: 0.5rem;
+}
+
+.carrossel-pausa {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--sobre-primaria);
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  cursor: pointer;
+}
+
+.carrossel-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0 0.8rem;
+}
+
+.ponto {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--primaria);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ponto.ativo {
+  background: var(--primaria);
+}
+
+
+/* =====================================================================
+   10. ABAS E PESQUISA
+   ===================================================================== */
+.rotulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.abas {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  border-bottom: 2px solid var(--borda);
+}
+
+.aba {
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: transparent;
+  color: var(--texto);
+  border: 2px solid transparent;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+
+.aba:hover {
+  background: var(--cartao);
+}
+
+/* aba selecionada */
+.aba.ativa {
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  font-weight: 700;
+}
+
+
+/* =====================================================================
+   11. CARTÕES
+   ===================================================================== */
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: var(--sombra);
+}
+
+.cartao h3 {
+  margin-top: 0;
+  color: var(--primaria);
+}
+
+.cartao p {
+  margin-bottom: 0;
+}
+
+/* efeito de levantar ao passar o mouse, só nos cartões da grade */
+.grade .cartao {
+  transition: transform 0.2s;
+}
+
+.grade .cartao:hover {
+  transform: translateY(-4px);
+}
+
+
+/* =====================================================================
+   12. CARTÕES EXPLICATIVOS (abrem e fecham)
+   ===================================================================== */
+.cartao-explica {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.explica-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: transparent;
+  color: var(--texto);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.explica-btn:hover {
+  color: var(--primaria);
+}
+
+.explica-btn[aria-expanded="true"] .seta {
+  transform: rotate(180deg);
+}
+
+.seta {
+  transition: transform 0.2s;
+}
+
+.explica-texto {
+  padding: 0 1rem 1rem;
+  color: var(--texto-suave);
+}
+
+
+/* =====================================================================
+   13. PALETA E CALCULADORA DE CONTRASTE
+   ===================================================================== */
+.amostras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.amostra {
+  padding: 1.2rem 0.8rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100px;
+  justify-content: flex-end;
+}
+
+.contraste-campos {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contraste-campos input {
+  vertical-align: middle;
+  width: 3rem;
+  height: 2.2rem;
+}
+
+.contraste-previa {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.contraste-resultados {
+  padding-left: 1.2rem;
+}
+
+.passou {
+  color: var(--apoio);
+  font-weight: 700;
+}
+
+.falhou {
+  color: var(--erro);
+  font-weight: 700;
+}
+
+
+/* =====================================================================
+   14. FORMULÁRIOS (contato e login)
+   ===================================================================== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.formulario label {
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="password"],
+.formulario select,
+.formulario textarea,
+input[type="search"] {
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+}
+
+.formulario .btn {
+  margin-top: 1rem;
+  align-self: flex-start;
+}
+
+.linha-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400 !important;
+}
+
+.erro {
+  color: var(--erro);
+  font-size: 0.95rem;
+  min-height: 1.2em;
+}
+
+.ok {
+  color: var(--apoio);
+  font-weight: 700;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+
+/* =====================================================================
+   15. RODAPÉ
+   ===================================================================== */
+.rodape {
+  background: var(--cartao);
+  border-top: 4px solid var(--primaria);
+  padding: 2rem 0 1rem;
+  margin-top: 2rem;
+}
+
+.rodape-conteudo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.rodape p {
+  margin: 0.3rem 0;
+  color: var(--texto-suave);
+}
+
+.rodape-direitos {
+  text-align: center;
+  margin-top: 1.5rem !important;
+  font-size: 0.9rem;
+}
+
+
+/* =====================================================================
+   16. MODOS ESPECIAIS (ligados pelo JS no <html>)
+   ===================================================================== */
+
+/* ALTO CONTRASTE: preto e branco puros com amarelo */
+:root[data-contraste="alto"] {
+  --fundo: #000000;
+  --fundo-alt: #000000;
+  --cartao: #000000;
+  --texto: #FFFFFF;
+  --texto-suave: #FFFFFF;
+  --primaria: #FFFF00;
+  --sobre-primaria: #000000;
+  --apoio: #00FF00;
+  --erro: #FF6666;
+  --borda: #FFFFFF;
+  --destaque: #00FFFF;
+}
+
+/* FONTE LEGÍVEL: letras mais espaçadas, ajuda na leitura */
+:root[data-fonte="legivel"] body {
+  font-family: Verdana, Tahoma, sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.15em;
+  line-height: 1.9;
+}
+
+
+/* =====================================================================
+   17. RESPONSIVO (celular: telas até 760px)
+   ===================================================================== */
+@media (max-width: 760px) {
+  .menu-mobile {
+    display: inline-block;
+  }
+
+  /* menu fica escondido até clicar no ☰ (JS adiciona a classe "aberto") */
+  #menu {
+    display: none;
+    width: 100%;
+    order: 5;
+  }
+
+  #menu.aberto {
+    display: block;
+  }
+
+  #menu ul {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}

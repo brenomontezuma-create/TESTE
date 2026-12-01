@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  ARQUIVO: index.html  ->  ESTRUTURA (o "esqueleto") da página principal
+  =====================================================================
+  O HTML define O QUE existe na página (títulos, textos, botões, imagens).
+  O CSS (style.css) define COMO fica (cores, tamanhos, posição).
+  O JavaScript (script.js) define o que ACONTECE ao clicar/digitar.
+
+  Cada bloco abaixo tem um comentário em MAIÚSCULAS dizendo o que é.
+  Para achar o CSS de um bloco, procure o mesmo nome em style.css.
+  Para achar o JS, procure o mesmo nome em script.js.
+-->
+<html lang="pt-BR">
+
+<head>
+  <!-- ================= CABEÇALHO TÉCNICO (não aparece na tela) ================= -->
+  <meta charset="UTF-8">
+  <!-- Faz o site se adaptar ao celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia simples sobre acessibilidade web, WCAG, cores e usabilidade.">
+  <title>AcessiCores - Guia de Acessibilidade e Cores</title>
+  <!-- Liga o arquivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Liga o JavaScript. "defer" = só roda depois da página carregar -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ================= LINK "PULAR PARA O CONTEÚDO" =================
+       Acessibilidade (WCAG): quem usa só o teclado aperta TAB e pula o menu. -->
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+
+  <!-- ================= BARRA DE NAVEGAÇÃO (MENU DO TOPO) =================
+       CSS: procure ".barra-topo" | JS: botão de tema e menu mobile -->
+  <header class="barra-topo">
+    <div class="container barra-conteudo">
+      <!-- Logo / nome do site -->
+      <a class="logo" href="#inicio">Acessi<span>Cores</span></a>
+
+      <!-- Botão que abre o menu no celular -->
+      <button id="btn-menu" class="btn-icone menu-mobile" aria-expanded="false" aria-controls="menu"
+        aria-label="Abrir menu">☰</button>
+
+      <!-- Links do menu -->
+      <nav id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#pesquisa">Pesquisa</a></li>
+          <li><a href="#explicativos">Explicativos</a></li>
+          <li><a href="#paleta">Paleta</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botões da direita: modo escuro/claro e acessibilidade -->
+      <div class="barra-botoes">
+        <button id="btn-tema" class="btn-icone" aria-label="Alternar modo escuro e claro">🌙</button>
+        <button id="btn-acess" class="btn-icone" aria-expanded="false" aria-controls="painel-acess"
+          aria-label="Abrir opções de acessibilidade">♿</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================= ABA DE ACESSIBILIDADE =================
+       Painel que abre ao clicar no ♿. CSS: ".painel-acess" | JS: "ACESSIBILIDADE" -->
+  <aside id="painel-acess" class="painel-acess" hidden aria-label="Opções de acessibilidade">
+    <h2>Acessibilidade</h2>
+
+    <p>Tamanho da fonte</p>
+    <div class="grupo-botoes">
+      <button id="fonte-menos" class="btn">A-</button>
+      <button id="fonte-normal" class="btn">A</button>
+      <button id="fonte-mais" class="btn">A+</button>
+    </div>
+
+    <p>Aparência</p>
+    <div class="grupo-botoes">
+      <button id="acess-tema" class="btn">Modo escuro/claro</button>
+      <button id="acess-contraste" class="btn" aria-pressed="false">Alto contraste</button>
+    </div>
+
+    <p>Leitura</p>
+    <div class="grupo-botoes">
+      <button id="acess-fonte-leitura" class="btn" aria-pressed="false">Fonte para dislexia/legível</button>
+      <button id="acess-reset" class="btn btn-secundario">Restaurar tudo</button>
+    </div>
+  </aside>
+
+
+  <main id="conteudo">
+
+    <!-- ================= SEÇÃO INÍCIO (HERO / BANNER PRINCIPAL) =================
+         CSS: ".hero" -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1>Um site para todas as pessoas</h1>
+        <p class="hero-texto">
+          O AcessiCores explica, de forma simples, como cores, contraste e boas práticas de design
+          deixam a internet mais fácil de usar, inclusive para quem tem baixa visão, daltonismo ou
+          usa apenas o teclado.
+        </p>
+        <a class="btn" href="#pesquisa">Começar a explorar</a>
+        <a class="btn btn-secundario" href="#paleta">Ver a paleta de cores</a>
+      </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO CARROSSEL (GALERIA DE IMAGENS) =================
+         CSS: ".carrossel" | JS: "CARROSSEL" -->
+    <section id="galeria" class="secao">
+      <div class="container">
+        <h2>Galeria</h2>
+
+        <div class="carrossel" aria-roledescription="carrossel" aria-label="Galeria de imagens">
+          <!-- Cada .slide é uma imagem. Para adicionar outra, copie um bloco inteiro. -->
+          <div class="slides">
+            <figure class="slide ativo">
+              <img src="images/slide1-cores.svg" alt="Círculos coloridos representando uma paleta de cores azul, verde e amarela">
+              <figcaption>Paletas de cores: cada cor transmite uma sensação.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/slide2-contraste.svg" alt="Letras 'Aa' em alto contraste sobre fundo escuro e fundo claro">
+              <figcaption>Contraste: o texto precisa ser fácil de ler.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/slide3-acessibilidade.svg" alt="Ícone de pessoa com os braços abertos, símbolo de acessibilidade">
+              <figcaption>Acessibilidade: o site é feito para todo mundo.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Botões anterior / próximo / pausar -->
+          <button class="carrossel-btn anterior" aria-label="Imagem anterior">‹</button>
+          <button class="carrossel-btn proximo" aria-label="Próxima imagem">›</button>
+          <button class="carrossel-pausa" aria-label="Pausar passagem automática">⏸</button>
+
+          <!-- Bolinhas indicadoras (o JS cria automaticamente) -->
+          <div class="carrossel-pontos"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO PESQUISA (BARRA DE BUSCA + ABAS + CARTÕES) =================
+         CSS: ".abas" e ".cartao" | JS: "PESQUISA E ABAS" -->
+    <section id="pesquisa" class="secao secao-alt">
+      <div class="container">
+        <h2>Pesquise os conceitos</h2>
+
+        <!-- Campo de busca: filtra os cartões enquanto digita -->
+        <label for="busca" class="rotulo">Buscar um assunto</label>
+        <input type="search" id="busca" placeholder="Ex.: contraste, Nielsen, azul...">
+
+        <!-- ABAS: cada botão filtra uma categoria -->
+        <div class="abas" role="tablist" aria-label="Categorias">
+          <button class="aba ativa" role="tab" aria-selected="true" data-filtro="todos">Todos</button>
+          <button class="aba" role="tab" aria-selected="false" data-filtro="wcag">WCAG</button>
+          <button class="aba" role="tab" aria-selected="false" data-filtro="cores">Cores</button>
+          <button class="aba" role="tab" aria-selected="false" data-filtro="ux">UX / Usabilidade</button>
+        </div>
+
+        <!-- Mensagem de "nada encontrado" -->
+        <p id="sem-resultado" hidden>Nenhum cartão encontrado. Tente outra palavra.</p>
+
+        <!-- GRADE DE CARTÕES. data-categoria diz a qual aba o cartão pertence. -->
+        <div class="grade" id="grade-cartoes">
+
+          <article class="cartao" data-categoria="wcag">
+            <h3>O que é WCAG?</h3>
+            <p>São as diretrizes internacionais de acessibilidade para conteúdo web, criadas pela W3C. Têm níveis A, AA e AAA.</p>
+          </article>
+
+          <article class="cartao" data-categoria="wcag">
+            <h3>Contraste mínimo</h3>
+            <p>No nível AA, texto normal precisa de contraste de pelo menos 4,5:1 com o fundo. Texto grande, 3:1.</p>
+          </article>
+
+          <article class="cartao" data-categoria="wcag">
+            <h3>Navegação por teclado</h3>
+            <p>Todo botão e link deve poder ser usado com a tecla TAB e ENTER, com foco visível.</p>
+          </article>
+
+          <article class="cartao" data-categoria="cores">
+            <h3>Azul: confiança</h3>
+            <p>O azul passa calma, segurança e profissionalismo. Por isso é muito usado em bancos e escolas.</p>
+          </article>
+
+          <article class="cartao" data-categoria="cores">
+            <h3>Verde: equilíbrio</h3>
+            <p>O verde lembra natureza, crescimento e sucesso. Usamos para confirmações e destaques positivos.</p>
+          </article>
+
+          <article class="cartao" data-categoria="cores">
+            <h3>Amarelo: atenção</h3>
+            <p>O amarelo chama atenção e transmite energia. Usado com moderação, serve para avisos e destaques.</p>
+          </article>
+
+          <article class="cartao" data-categoria="ux">
+            <h3>Heurísticas de Nielsen</h3>
+            <p>São 10 regras de usabilidade, como "visibilidade do estado do sistema" e "prevenção de erros".</p>
+          </article>
+
+          <article class="cartao" data-categoria="ux">
+            <h3>UI x UX</h3>
+            <p>UI (interface) é a aparência: botões, cores, fontes. UX (experiência) é como a pessoa se sente ao usar.</p>
+          </article>
+
+          <article class="cartao" data-categoria="ux">
+            <h3>Consistência</h3>
+            <p>Elementos parecidos devem ter aparência e comportamento parecidos em todo o site.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO CARTÕES EXPLICATIVOS (CLIQUE PARA ABRIR) =================
+         CSS: ".cartao-explica" | JS: "CARTÕES EXPLICATIVOS" -->
+    <section id="explicativos" class="secao">
+      <div class="container">
+        <h2>Cartões explicativos</h2>
+        <p>Clique em cada cartão para ver o detalhe.</p>
+
+        <div class="grade">
+
+          <article class="cartao-explica">
+            <button class="explica-btn" aria-expanded="false">
+              <span>👁️ Daltonismo</span><span class="seta">▾</span>
+            </button>
+            <div class="explica-texto" hidden>
+              Cerca de 1 em cada 12 homens tem alguma forma de daltonismo. Por isso nunca use apenas a cor
+              para passar uma informação: combine com texto ou ícone.
+            </div>
+          </article>
+
+          <article class="cartao-explica">
+            <button class="explica-btn" aria-expanded="false">
+              <span>🌓 Modo escuro</span><span class="seta">▾</span>
+            </button>
+            <div class="explica-texto" hidden>
+              Reduz o brilho da tela e pode cansar menos os olhos em ambientes escuros. Também precisa
+              respeitar o contraste mínimo.
+            </div>
+          </article>
+
+          <article class="cartao-explica">
+            <button class="explica-btn" aria-expanded="false">
+              <span>🔤 Tamanho de fonte</span><span class="seta">▾</span>
+            </button>
+            <div class="explica-texto" hidden>
+              Permitir aumentar o texto ajuda pessoas com baixa visão. Use unidades relativas (rem) no CSS
+              para o site se adaptar.
+            </div>
+          </article>
+
+          <article class="cartao-explica">
+            <button class="explica-btn" aria-expanded="false">
+              <span>🏷️ Branding</span><span class="seta">▾</span>
+            </button>
+            <div class="explica-texto" hidden>
+              Branding é a identidade da marca: nome, logo, cores e tom de voz. As cores escolhidas ajudam
+              a pessoa a reconhecer e lembrar do site.
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO PALETA E CALCULADORA DE CONTRASTE =================
+         CSS: ".amostras" e ".contraste" | JS: "CALCULADORA DE CONTRASTE" -->
+    <section id="paleta" class="secao secao-alt">
+      <div class="container">
+        <h2>Paleta de cores e contraste</h2>
+
+        <!-- Amostras de cor. A cor de fundo vem do atributo style de cada uma. -->
+        <div class="amostras">
+          <div class="amostra" style="background:#0B5CAD;color:#FFFFFF"><strong>Azul principal</strong><span>#0B5CAD</span></div>
+          <div class="amostra" style="background:#1E7A4C;color:#FFFFFF"><strong>Verde apoio</strong><span>#1E7A4C</span></div>
+          <div class="amostra" style="background:#F2B134;color:#1B2430"><strong>Amarelo destaque</strong><span>#F2B134</span></div>
+          <div class="amostra" style="background:#1B2430;color:#FFFFFF"><strong>Texto escuro</strong><span>#1B2430</span></div>
+          <div class="amostra" style="background:#F3F6FA;color:#1B2430;border:1px solid #9AA7B5"><strong>Fundo dos cartões</strong><span>#F3F6FA</span></div>
+        </div>
+
+        <!-- Calculadora de contraste: escolha duas cores -->
+        <div class="contraste cartao">
+          <h3>Calculadora de contraste (WCAG)</h3>
+          <div class="contraste-campos">
+            <label>Cor do texto <input type="color" id="cor-texto" value="#1B2430"></label>
+            <label>Cor do fundo <input type="color" id="cor-fundo" value="#FFFFFF"></label>
+          </div>
+          <div id="contraste-previa" class="contraste-previa">Exemplo de texto</div>
+          <p>Razão de contraste: <strong id="contraste-valor">15.65</strong> : 1</p>
+          <ul class="contraste-resultados">
+            <li id="res-aa">AA (texto normal, mín. 4,5): </li>
+            <li id="res-aaa">AAA (texto normal, mín. 7): </li>
+            <li id="res-grande">AA (texto grande, mín. 3): </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO CONTATO (FORMULÁRIO) =================
+         CSS: ".formulario" | JS: "FORMULÁRIO DE CONTATO" -->
+    <section id="contato" class="secao">
+      <div class="container estreito">
+        <h2>Contato</h2>
+        <form id="form-contato" class="formulario" novalidate>
+
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required autocomplete="name">
+          <span class="erro" id="erro-nome" role="alert"></span>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+          <span class="erro" id="erro-email" role="alert"></span>
+
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto">
+            <option>Dúvida</option>
+            <option>Sugestão</option>
+            <option>Elogio</option>
+            <option>Outro</option>
+          </select>
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+          <span class="erro" id="erro-mensagem" role="alert"></span>
+
+          <button type="submit" class="btn">Enviar mensagem</button>
+          <p id="form-ok" class="ok" role="status" hidden>Mensagem enviada com sucesso! (simulação, sem servidor)</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= RODAPÉ =================
+       CSS: ".rodape" -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <div>
+        <strong>AcessiCores</strong>
+        <p>Projeto Final de Desenvolvimento de Interfaces.</p>
+      </div>
+      <div>
+        <strong>Links</strong>
+        <p><a href="#inicio">Início</a> · <a href="#pesquisa">Pesquisa</a> · <a href="login.html">Login</a></p>
+      </div>
+      <div>
+        <strong>Referências</strong>
+        <p><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">W3C WCAG</a> ·
+          <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Nielsen</a></p>
+      </div>
+    </div>
+    <p class="rodape-direitos">© 2026 AcessiCores. Feito com HTML, CSS e JavaScript puros.</p>
+  </footer>
+
+</body>
+
+</html>
