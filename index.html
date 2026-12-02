@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GGPRICE | Compare preços de jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="logo" href="#">GG<span>PRICE</span></a>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <p class="etiqueta">COMPARADOR DE PREÇOS GAMER</p>
+        <h1>Encontre seu próximo jogo<br><span>pelo menor preço.</span></h1>
+        <p class="subtitulo">Pesquise, compare e descubra em qual loja o jogo está mais barato.</p>
+        <div class="busca">
+          <input id="campoPesquisa" type="search" placeholder="Digite o nome de um jogo...">
+          <button id="botaoPesquisar">Pesquisar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container secao" id="jogos">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="etiqueta">CATÁLOGO</p>
+          <h2>Jogos disponíveis</h2>
+        </div>
+        <select id="filtroCategoria" aria-label="Filtrar por categoria">
+          <option value="Todas">Todas as categorias</option>
+        </select>
+      </div>
+      <div id="listaJogos" class="grade-jogos"></div>
+      <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhum jogo encontrado. Tente outra pesquisa.</p>
+    </section>
+
+    <section class="container como-funciona" id="como-funciona">
+      <p class="etiqueta">SIMPLES ASSIM</p>
+      <h2>Como funciona?</h2>
+      <div class="passos">
+        <article><span>01</span><h3>Pesquise</h3><p>Digite o nome do jogo que deseja encontrar.</p></article>
+        <article><span>02</span><h3>Compare</h3><p>Veja os preços disponíveis nas lojas listadas.</p></article>
+        <article><span>03</span><h3>Economize</h3><p>Escolha a loja com o menor preço demonstrado.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container rodape">
+      <a class="logo" href="#">GG<span>PRICE</span></a>
+      <p>Projeto acadêmico de comparação de preços de jogos.</p>
+      <small>Os preços exibidos são fictícios e servem apenas para demonstração.</small>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
