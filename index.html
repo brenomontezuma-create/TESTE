@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
+<!-- ==========================================================================
+     1. CONFIGURAÇÕES DA PÁGINA (HEAD)
+     Contém metadados invisíveis ao usuário que configuram o navegador,
+     a responsividade e conectam o arquivo de estilos (CSS).
+     ========================================================================== -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GGPRICE | Compare preços de jogos</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta a escala para celulares -->
+  <title>GGPRICE | Compare preços de jogos</title> <!-- Título exibido na aba do navegador -->
+  <link rel="stylesheet" href="style.css"> <!-- Importa o visual do arquivo style.css -->
 </head>
+
 <body>
+
+  <!-- ==========================================================================
+       2. CABEÇALHO E NAVEGAÇÃO (HEADER)
+       Barra superior com o logotipo e os links que levam às seções da página.
+       ========================================================================== -->
   <header class="topo">
     <div class="container topo-conteudo">
+      <!-- Logotipo clicável; o <span> permite pintar "PRICE" de roxo no CSS -->
       <a class="logo" href="#">GG<span>PRICE</span></a>
+      
+      <!-- Menu de navegação com links internos (âncoras apontando para os IDs) -->
       <nav>
         <a href="#inicio">Início</a>
         <a href="#jogos">Jogos</a>
@@ -18,12 +33,23 @@
     </div>
   </header>
 
+  <!-- ==========================================================================
+       3. CONTEÚDO PRINCIPAL (MAIN)
+       Agrupa todas as seções principais do site.
+       ========================================================================== -->
   <main>
+
+    <!-- ----------------------------------------------------------------------
+         3.1 SEÇÃO HERO (APRESENTAÇÃO E BARRA DE PESQUISA)
+         Primeira área de destaque que o usuário vê ao abrir o site.
+         ---------------------------------------------------------------------- -->
     <section class="hero" id="inicio">
       <div class="container">
         <p class="etiqueta">COMPARADOR DE PREÇOS GAMER</p>
         <h1>Encontre seu próximo jogo<br><span>pelo menor preço.</span></h1>
         <p class="subtitulo">Pesquise, compare e descubra em qual loja o jogo está mais barato.</p>
+        
+        <!-- Barra de busca: os IDs permitem que o JavaScript leia o texto e o clique -->
         <div class="busca">
           <input id="campoPesquisa" type="search" placeholder="Digite o nome de um jogo...">
           <button id="botaoPesquisar">Pesquisar</button>
@@ -31,20 +57,34 @@
       </div>
     </section>
 
+    <!-- ----------------------------------------------------------------------
+         3.2 SEÇÃO CATÁLOGO DE JOGOS
+         Onde os cards dos jogos são exibidos e filtrados dinamicamente.
+         ---------------------------------------------------------------------- -->
     <section class="container secao" id="jogos">
       <div class="cabecalho-secao">
         <div>
           <p class="etiqueta">CATÁLOGO</p>
           <h2>Jogos disponíveis</h2>
         </div>
+        
+        <!-- Menu suspenso de categorias; o JavaScript preenche as demais opções -->
         <select id="filtroCategoria" aria-label="Filtrar por categoria">
           <option value="Todas">Todas as categorias</option>
         </select>
       </div>
+
+      <!-- Container vazio onde o JavaScript vai injetar os cards dos jogos -->
       <div id="listaJogos" class="grade-jogos"></div>
+      
+      <!-- Aviso oculto ('hidden') que só aparece se a busca não encontrar nada -->
       <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhum jogo encontrado. Tente outra pesquisa.</p>
     </section>
 
+    <!-- ----------------------------------------------------------------------
+         3.3 SEÇÃO "COMO FUNCIONA"
+         Explica o funcionamento do comparador em 3 etapas usando tags <article>.
+         ---------------------------------------------------------------------- -->
     <section class="container como-funciona" id="como-funciona">
       <p class="etiqueta">SIMPLES ASSIM</p>
       <h2>Como funciona?</h2>
@@ -54,8 +94,13 @@
         <article><span>03</span><h3>Economize</h3><p>Escolha a loja com o menor preço demonstrado.</p></article>
       </div>
     </section>
+
   </main>
 
+  <!-- ==========================================================================
+       4. RODAPÉ (FOOTER)
+       Informações finais de encerramento da página e aviso acadêmico.
+       ========================================================================== -->
   <footer>
     <div class="container rodape">
       <a class="logo" href="#">GG<span>PRICE</span></a>
@@ -64,7 +109,15 @@
     </div>
   </footer>
 
+  <!-- ==========================================================================
+       5. SCRIPTS (JAVASCRIPT)
+       Carregados no final do <body> para garantir que todo o HTML já exista
+       na tela antes de o código tentar manipular os elementos.
+       A ordem importa: 'data.js' carrega a lista de jogos primeiro, e 'script.js'
+       usa esses dados logo em seguida.
+       ========================================================================== -->
   <script src="data.js"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
