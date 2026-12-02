@@ -1,35 +1,50 @@
 * {
-  box-sizing: border-box;
+  box-sizing: border-box; /* Faz o padding e a borda serem incluídos na largura total */
   margin: 0;
   padding: 0;
 }
 
+/* :root guarda variáveis de cores globais para facilitar a troca do tema */
 :root {
-  --fundo: #0d0b16;
-  --cartao: #171326;
-  --roxo: #9b5cff;
-  --azul: #42c8ff;
-  --texto: #f5f2ff;
-  --suave: #aaa4bd;
-  --borda: #302744;
+  --fundo: #0d0b16;   /* Cor de fundo principal */
+  --cartao: #171326;  /* Cor de fundo dos cards e caixas */
+  --roxo: #9b5cff;    /* Cor de destaque primária (botões, detalhes) */
+  --azul: #42c8ff;    /* Cor de destaque secundária (etiquetas, hovers) */
+  --texto: #f5f2ff;   /* Cor principal dos textos (branco levemente lilás) */
+  --suave: #aaa4bd;   /* Cor para textos secundários e descrições */
+  --borda: #302744;   /* Cor das linhas divisórias e contornos */
 }
 
+/* Ativa a rolagem suave ao clicar em links internos (âncoras) */
 html { scroll-behavior: smooth; }
+
+/* Define o visual base de toda a página */
 body {
   background: var(--fundo);
   color: var(--texto);
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  line-height: 1.5; /* Espaçamento entre linhas para facilitar a leitura */
 }
+
+/* Limita a largura máxima do conteúdo a 1100px (ou 90% em telas menores) 
+   e centraliza tudo automaticamente na horizontal */
 .container { width: min(1100px, 90%); margin: 0 auto; }
 
+
+/* ==========================================================================
+   2. CABEÇALHO E MENU DE NAVEGAÇÃO
+   ========================================================================== */
+
+/* Barra superior que acompanha a rolagem da tela (position: sticky) */
 .topo {
   background: #100d1b;
   border-bottom: 1px solid var(--borda);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 10; /* Garante que o menu fique por cima de todos os elementos */
 }
+
+/* Alinha a logo à esquerda e o menu à direita */
 .topo-conteudo {
   min-height: 72px;
   display: flex;
@@ -37,6 +52,8 @@ body {
   justify-content: space-between;
   gap: 20px;
 }
+
+/* Estilo do texto da marca/logotipo */
 .logo {
   color: var(--texto);
   font-size: 1.5rem;
@@ -44,11 +61,19 @@ body {
   letter-spacing: 1px;
   text-decoration: none;
 }
-.logo span { color: var(--roxo); }
+.logo span { color: var(--roxo); } /* Pinta parte do nome da logo de roxo */
+
+/* Links do menu de navegação */
 nav { display: flex; gap: 25px; }
 nav a { color: var(--suave); text-decoration: none; }
-nav a:hover { color: var(--azul); }
+nav a:hover { color: var(--azul); } /* Muda para azul ao passar o mouse */
 
+
+/* ==========================================================================
+   3. SEÇÃO HERO (APRESENTAÇÃO INICIAL E BARRA DE BUSCA)
+   ========================================================================== */
+
+/* Área principal de boas-vindas com dois brilhos (gradientes) suaves no fundo */
 .hero {
   padding: 90px 0 85px;
   text-align: center;
@@ -57,6 +82,8 @@ nav a:hover { color: var(--azul); }
     radial-gradient(ellipse at 85% 30%, #087da044, transparent 40%);
   border-bottom: 1px solid var(--borda);
 }
+
+/* Pequeno texto em destaque acima do título principal */
 .etiqueta {
   color: var(--azul);
   font-size: .75rem;
@@ -64,9 +91,15 @@ nav a:hover { color: var(--azul); }
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
+
+/* Título principal responsivo: ajusta o tamanho da fonte conforme a tela */
 h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
 h1 span { color: var(--roxo); }
+
+/* Texto descritivo abaixo do título */
 .subtitulo { color: var(--suave); margin: 18px auto 28px; }
+
+/* Caixa que envolve o campo de texto e o botão de pesquisar */
 .busca {
   display: flex;
   max-width: 620px;
@@ -76,8 +109,10 @@ h1 span { color: var(--roxo); }
   border: 1px solid var(--borda);
   border-radius: 12px;
 }
+
+/* Campo de digitação da busca */
 .busca input {
-  flex: 1;
+  flex: 1; /* Faz o input ocupar todo o espaço que sobrar ao lado do botão */
   min-width: 0;
   padding: 13px;
   color: var(--texto);
@@ -86,6 +121,8 @@ h1 span { color: var(--roxo); }
   outline: none;
   font-size: 1rem;
 }
+
+/* Estilo padrão de todos os botões do site */
 button {
   border: 0;
   border-radius: 8px;
@@ -95,9 +132,17 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-button:hover { background: #8140e8; }
+button:hover { background: #8140e8; } /* Escurece levemente ao passar o mouse */
 
+
+/* ==========================================================================
+   4. CATÁLOGO DE JOGOS E COMPARADOR DE PREÇOS
+   ========================================================================== */
+
+/* Espaçamento padrão das seções de conteúdo */
 .secao { padding-top: 65px; padding-bottom: 30px; }
+
+/* Alinha o título da seção à esquerda e o filtro (select) à direita */
 .cabecalho-secao {
   display: flex;
   justify-content: space-between;
@@ -106,6 +151,8 @@ button:hover { background: #8140e8; }
   margin-bottom: 25px;
 }
 h2 { font-size: 2rem; }
+
+/* Caixa de seleção (filtro/ordenação) */
 select {
   background: var(--cartao);
   color: var(--texto);
@@ -113,26 +160,37 @@ select {
   border-radius: 8px;
   padding: 11px;
 }
+
+/* Grade responsiva: cria quantas colunas couberem (mínimo de 230px cada) */
 .grade-jogos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
+
+/* Card individual de cada jogo */
 .jogo {
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 14px;
-  overflow: hidden;
+  overflow: hidden; /* Corta as pontas da imagem para respeitar a borda arredondada */
   transition: transform .2s, border-color .2s;
 }
+/* Efeito de elevação e brilho na borda ao passar o mouse no card */
 .jogo:hover { transform: translateY(-4px); border-color: var(--roxo); }
+
+/* Imagem de capa do jogo */
 .jogo img { width: 100%; height: 145px; object-fit: cover; display: block; }
+
+/* Área interna com os textos do card */
 .jogo-info { padding: 17px; }
 .categoria { color: var(--azul); font-size: .75rem; font-weight: bold; text-transform: uppercase; }
 .jogo h3 { margin: 5px 0 12px; font-size: 1.15rem; }
-.preco { color: #70e6a0; font-size: 1.4rem; font-weight: bold; }
+.preco { color: #70e6a0; font-size: 1.4rem; font-weight: bold; } /* Verde destaque */
 .loja { color: var(--suave); font-size: .85rem; margin-bottom: 14px; }
-.botao-comparar { width: 100%; }
+.botao-comparar { width: 100%; } /* Botão ocupa 100% da largura do card */
+
+/* Lista expansível de comparação de preços entre lojas */
 .comparacao {
   margin-top: 14px;
   padding-top: 12px;
@@ -146,36 +204,59 @@ select {
   color: var(--suave);
   font-size: .9rem;
 }
+/* Destaca em verde a loja que tiver o menor preço */
 .linha-preco.menor { color: #70e6a0; font-weight: bold; }
+
+/* Mensagem exibida quando nenhum jogo é encontrado na busca */
 .mensagem-vazia { color: var(--suave); padding: 25px 0; }
 
+
+/* ==========================================================================
+   5. SEÇÃO "COMO FUNCIONA" (PASSO A PASSO)
+   ========================================================================== */
+
 .como-funciona { padding-top: 65px; padding-bottom: 75px; }
+
+/* Grade fixa de 3 colunas iguais para os passos */
 .passos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-top: 25px;
 }
+
+/* Cada bloco/etapa explicativa */
 .passos article {
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 12px;
   padding: 22px;
 }
-.passos span { color: var(--roxo); font-weight: bold; font-size: 1.3rem; }
+.passos span { color: var(--roxo); font-weight: bold; font-size: 1.3rem; } /* Número do passo */
 .passos h3 { margin: 8px 0; }
 .passos p { color: var(--suave); font-size: .95rem; }
+
+
+/* ==========================================================================
+   6. RODAPÉ (FOOTER)
+   ========================================================================== */
 
 footer { border-top: 1px solid var(--borda); background: #100d1b; }
 .rodape { padding-top: 28px; padding-bottom: 28px; }
 .rodape p { color: var(--suave); margin: 7px 0; }
 .rodape small { color: #827b94; }
 
+
+/* ==========================================================================
+   7. RESPONSIVIDADE (ADAPTAÇÃO PARA CELULARES E TELAS PEQUENAS)
+   ========================================================================== */
+
+/* Tudo dentro deste bloco só funciona quando a tela tiver 650px ou menos */
 @media (max-width: 650px) {
-  .topo-conteudo { flex-direction: column; padding: 15px 0; }
+  .topo-conteudo { flex-direction: column; padding: 15px 0; } /* Empilha logo e menu */
   nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
   .hero { padding: 65px 0; }
-  .busca { flex-direction: column; }
+  .busca { flex-direction: column; } /* Coloca o botão de buscar abaixo do input */
   .cabecalho-secao { align-items: start; flex-direction: column; }
-  .passos { grid-template-columns: 1fr; }
+  .passos { grid-template-columns: 1fr; } /* Transforma as 3 colunas em 1 coluna */
 }
