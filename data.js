@@ -19,9 +19,9 @@ const jogos = [
     categoria: "RPG",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 119.90 },
-      { loja: "Game Center", valor: 139.90 },
-      { loja: "Play Store", valor: 129.90 }
+      { loja: "Epic games", valor: 119.90 },
+      { loja: "Steam", valor: 139.90 },
+      { loja: "Play station store", valor: 129.90 }
     ]
   },
   {
@@ -30,9 +30,9 @@ const jogos = [
     categoria: "RPG",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 159.90 },
-      { loja: "Game Center", valor: 179.90 },
-      { loja: "Play Store", valor: 169.90 }
+      { loja: "Steam", valor: 159.90 },
+      { loja: "Epic games", valor: 179.90 },
+      { loja: "Play station store", valor: 169.90 }
     ]
   },
   {
@@ -41,9 +41,9 @@ const jogos = [
     categoria: "Aventura",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 99.90 },
-      { loja: "Game Center", valor: 109.90 },
-      { loja: "Play Store", valor: 119.90 }
+      { loja: "Epic games", valor: 99.90 },
+      { loja: "Steam", valor: 109.90 },
+      { loja: "Play station store", valor: 119.90 }
     ]
   },
   {
@@ -52,9 +52,9 @@ const jogos = [
     categoria: "Ação",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 89.90 },
-      { loja: "Game Center", valor: 99.90 },
-      { loja: "Play Store", valor: 109.90 }
+      { loja: "Epic games", valor: 89.90 },
+      { loja: "Steam", valor: 99.90 },
+      { loja: "Play station store", valor: 109.90 }
     ]
   },
   {
@@ -63,9 +63,9 @@ const jogos = [
     categoria: "Simulação",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 24.90 },
-      { loja: "Game Center", valor: 29.90 },
-      { loja: "Play Store", valor: 34.90 }
+      { loja: "Epic games", valor: 24.90 },
+      { loja: "Steam", valor: 29.90 },
+      { loja: "Play station store", valor: 34.90 }
     ]
   }
 ];
