@@ -1,5 +1,5 @@
 // Lista de jogos e preços usados no site.
-// Para adicionar um jogo, copie um objeto e altere seus dados.
+// Para adicionar um jogo coloque o id, o nome, a categoria, e a imgem. e os pre;os da lojas,
 
 const jogos = [
   {
@@ -8,9 +8,9 @@ const jogos = [
     categoria: "Ação",
     imagem: "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",
     precos: [
-      { loja: "Loja Gamer", valor: 79.90 },
-      { loja: "Game Center", valor: 89.90 },
-      { loja: "Play Store", valor: 99.90 }
+      { loja: "Epic games", valor: 79.90 },
+      { loja: "Steam", valor: 89.90 },
+      { loja: "Play station store", valor: 99.90 }
     ]
   },
   {
